@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>24 Días Contigo ❤️‍🩹 | Calendario de Adviento</title>
+
+  <!-- Favicon con lazo ❤️‍🩹 -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎀</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos (verifica que coincida con tu archivo: css/style.css o css/styles.css) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Lienzo para la nieve / destellos de fondo -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Contenedor principal -->
+  <div class="app-container">
+
+    <!-- =====================================
+         ETAPA 1: CORAZÓN POR RELLENAR
+         ===================================== -->
+    <section id="heart-stage" class="stage-box" aria-label="Llena el corazón">
+      <span class="badge">❤️‍🩹 2 Años y 3 Meses Contigo</span>
+      <h1 class="stage-title">Toca el corazón para llenarlo</h1>
+      <p class="stage-subtitle">Espíchalo varias veces hasta que llegue al 100%</p>
+
+      <button type="button" id="fill-heart-btn" class="heart-btn" aria-label="Rellenar corazón">
+        <svg viewBox="0 0 100 100" class="heart-svg" aria-hidden="true">
+          <defs>
+            <clipPath id="heart-clip">
+              <path d="M50 88 C50 88 12 61 12 33 C12 20 22 11 34 11 C41 11 47 15 50 21 C53 15 59 11 66 11 C78 11 88 20 88 33 C88 61 50 88 50 88 Z"></path>
+            </clipPath>
+          </defs>
+          <!-- Relleno progresivo desde abajo -->
+          <g clip-path="url(#heart-clip)">
+            <rect id="heart-fill-rect" x="0" y="100" width="100" height="100" fill="#ff2e63"></rect>
+          </g>
+          <!-- Contorno del corazón -->
+          <path d="M50 88 C50 88 12 61 12 33 C12 20 22 11 34 11 C41 11 47 15 50 21 C53 15 59 11 66 11 C78 11 88 20 88 33 C88 61 50 88 50 88 Z"
+                fill="none" stroke="#ffc2d4" stroke-width="3.5"></path>
+        </svg>
+      </button>
+
+      <p id="heart-percent" class="heart-percent">0%</p>
+
+      <!-- Botón que aparece al llenar el corazón -->
+      <button type="button" id="go-to-story-btn" class="primary-cta is-hidden">
+        Vamos al principio
+      </button>
+    </section>
+
+    <!-- =====================================
+         ETAPA 2 Y 3: HISTORIA, FOTOS, CANCIÓN Y PORTAFOLIO
+         ===================================== -->
+    <section id="story-stage" class="story-stage is-hidden" aria-label="Nuestra historia">
+
+      <!-- Historia + Fotos de cuando se conocieron -->
+      <div class="story-block reveal-on-scroll">
+        <span class="badge">❤️‍🩹 Nuestra historia</span>
+        <h2 class="story-heading">Cuando nos conocimos</h2>
+        <p class="story-text">
+          Quería pedirte perdón por no haberte dicho nada el 18 de noviembre en nuestros 2 años y 3 meses. Entre el campus y tantas cosas en la cabeza me distraje y dejé correr la fecha sin celebrarte como se debe, cuando cada momento contigo vale oro. A tu lado hasta lo más simple se vuelve mágico, tu risa me acomoda el mundo y quererte se siente como el abrigo más suave del invierno. Perdón por el descuido, mi amor; aquí te dejo este rincón hecho con cariño para compensarte y acompañarte todo diciembre.
+        </p>
+
+        <div class="gallery-triggers">
+          <button type="button" class="gallery-trigger-btn" data-album="comienzo">
+            <span>📸 El comienzo</span>
+            <small>Ver fotos desde el inicio</small>
+          </button>
+
+          <button type="button" class="gallery-trigger-btn" data-album="recuerdos">
+            <span>🎀 Primeros recuerdos</span>
+            <small>Ver galería de momentos</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sección de canción y audio -->
+<div class="story-block reveal-on-scroll">
+  <span class="badge">🎵 Música y voz</span>
+  <h3 class="story-subheading">Un audio mío y 4 canciones para ti</h3>
+  <p class="story-text">
+    Grabé este audio para ti antes de que sigas bajando, y te dejé estas 4 canciones que me recuerdan a nosotros o que me gusta dedicarte.
+  </p>
+
+  <!-- Reproductor de tu audio grabado -->
+  <div class="voice-note-box">
+    <p class="voice-note-label">🎙️ Nota de voz para ti</p>
+    <audio controls preload="metadata" class="voice-audio-player">
+      <source src="audio/mensaje.OGG" type="audio/mpeg" />
+      Tu navegador no soporta el reproductor de audio.
+    </audio>
+  </div>
+
+ <!-- 4 canciones insertadas de YouTube -->
+  <div class="songs-grid">
+    <div class="song-embed-card">
+      <div class="song-meta">
+        <span class="song-num">01</span>
+        <div>
+          <strong>eazt</strong>
+          <small>Jay Wheeler • Porque desde que llegaste eres mi lugar favorito</small>
+        </div>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/mN4NNG_YHeY"
+          title="Canción 1"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="song-embed-card">
+      <div class="song-meta">
+        <span class="song-num">02</span>
+        <div>
+          <strong>Lo mejor que hay en mi vida</strong>
+          <small>Andrés Cepeda • Porque tenerte es el regalo más bonito que me ha pasado</small>
+        </div>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/uLZXIE5lQew"
+          title="Canción 2"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="song-embed-card">
+      <div class="song-meta">
+        <span class="song-num">03</span>
+        <div>
+          <strong>Que Más Puedo Pedir</strong>
+          <small>Carín León • Porque teniéndote a ti ya no me hace falta nada más</small>
+        </div>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/m86SrMsjgP0"
+          title="Canción 3"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="song-embed-card">
+      <div class="song-meta">
+        <span class="song-num">04</span>
+        <div>
+          <strong>Tan Natural</strong>
+          <small>Felipe Peláez • Porque contigo todo fluye tan bonito y sin fingir nada</small>
+        </div>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/9OHsre-9bu0"
+          title="Canción 4"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="song-embed-card">
+      <div class="song-meta">
+        <span class="song-num">05</span>
+        <div>
+          <strong>Así es nuestro amor</strong>
+          <small>Luis Alfonso • Porque así es lo nuestro: real, firme y lleno de cariño</small>
+        </div>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/6-GjUAyTivM"
+          title="Canción 5"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="song-embed-card">
+      <div class="song-meta">
+        <span class="song-num">06</span>
+        <div>
+          <strong>Transforma Mi Mundo</strong>
+          <small>Kaleth Morales • Desde que llegaste, todo en mi vida tiene otro color</small>
+        </div>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/ZQBZiDk8tKg"
+          title="Canción 6"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+      <!-- Sección estilo portafolio de recuerdos -->
+      <div class="story-block reveal-on-scroll">
+        <span class="badge">✨ Portafolio de momentos</span>
+        <h3 class="story-subheading">Capítulos de lo que hemos vivido</h3>
+       <div class="portfolio-grid">
+          <button type="button" class="portfolio-item" data-chapter="1">
+            <span class="portfolio-tag">Capítulo 01</span>
+            <p>Cómo empezó nuestra historia y los primeros días conociéndonos.</p>
+            <span class="portfolio-action">Leer carta ❤️‍🩹</span>
+          </button>
+
+          <button type="button" class="portfolio-item" data-chapter="2">
+            <span class="portfolio-tag">Capítulo 02</span>
+            <p>Las risas, las salidas, las charlas y los momentos especiales.</p>
+            <span class="portfolio-action">Leer carta ❤️‍🩹</span>
+          </button>
+
+          <button type="button" class="portfolio-item" data-chapter="3">
+            <span class="portfolio-tag">Capítulo 03</span>
+            <p>Todo lo que hemos construido hasta hoy y lo que viene juntos.</p>
+            <span class="portfolio-action">Leer carta ❤️‍🩹</span>
+          </button>
+        </div>
+
+    
+
+
+      <!-- NUEVO BLOQUE: CARTA POR LOS 2 AÑOS Y 3 MESES -->
+      <div class="story-block reveal-on-scroll">
+        <span class="badge">❤️‍🩹 Carta para ti</span>
+        <h3 class="story-subheading">2 años y 3 meses a tu lado</h3>
+        <p class="story-text">
+          Mi amor, mi reina hermosa, quiero que leas esto con calma, porque a veces en el día a día no alcanzo a decirte todo lo que siento por ti. Cuando miro atrás y pienso en aquel día en el que ni siquiera quería salir de mi casa, y terminé entrando a ese coliseo para verte entrenar, me doy cuenta de que Diosito ya tenía todo escrito para nosotros. Yo me había jurado no volver a enamorarme, y bastó un segundo viéndote ahí para saber que tú eras la mujer con la que quería intentarlo todo, aunque el camino al principio no nos lo pusieran tan fácil. Hoy, casi dos años y cuatro meses después, mirando cómo ya vamos para nuestro tercer diciembre juntos y cómo hemos superado tantas pruebas, lo único que siento en el pecho es un orgullo inmenso por nosotros. Me acuerdo de cada risa, de aquel besito robado subiendo al bus, de tus caras bravitas cuando me quedaba jugando, de esa cartica con un Burbujet y unas gomitas con la que te pedí que fueras mi novia, y hasta de esos momentos en los que sentíamos que se nos iba la fe, como antes de lograr nuestra graduación este 4 de diciembre.
+        </p>
+        <p class="story-text">
+          Gracias por quedarte cuando las cosas se pusieron difíciles, por creer en mí incluso cuando yo dudaba, y por enseñarme lo que es amar de verdad. Si hoy quiero ser mejor hombre, si tengo ganas de comerme el mundo, de salir adelante y de construir un futuro bonito, es porque tú estás a mi lado. Eres mi calma cuando todo me estresa, mi luz cuando los días se ponen oscuros y mi motivación más grande. Quise hacer este detalle pensando en ti, para que nunca olvides lo valiosa que eres para mí; no sé qué sería de mi vida si tú no hubieras llegado, Luisa, pero sí sé que quiero seguir caminando de tu mano hasta el final, cumpliendo cada meta y cada sueño juntos. Te adoro con toda mi alma, eres mi vida entera. Siempre tuyo, tu equipo para toda la vida: Carreño Jiménez ❤️‍🩹
+        </p>
+        <p class="letter-signature">Con todo mi cariño, siempre para ti ❤️‍🩹</p>
+      </div>
+
+      <!-- NUEVO BLOQUE: DETALLES QUE ME ENCANTAN DE TI -->
+      <div class="story-block reveal-on-scroll">
+        <span class="badge">❤️‍🩹 Pequeños detalles</span>
+        <h3 class="story-subheading">Cosas que me encantan de ti</h3>
+        <div class="highlights-list">
+          <div class="highlight-chip">Tu forma de hacerme reír incluso en días pesados</div>
+          <div class="highlight-chip">Cómo me acompañas y me escuchas</div>
+          <div class="highlight-chip">Tu esencia y lo bien que la paso contigo</div>
+          <div class="highlight-chip">Cada plan sencillo que se vuelve inolvidable</div>
+          <div class="highlight-chip">Ser mi luz y mi motivación para salir adelante</div>
+          <div class="highlight-chip">La paz que me da abrazarte al final del día</div>
+          <div class="highlight-chip">Cómo me apoyas en mis metas y proyectos</div>
+          <div class="highlight-chip">Esas conversaciones largas donde se nos pasa el tiempo volando</div>
+          <div class="highlight-chip">Tu voz cuando me hablas bonito o me regañas suave</div>
+          <div class="highlight-chip">Lo bien que nos entendemos con solo mirarnos</div>
+          <div class="highlight-chip">Las tardes peliculas que me encantan y a ti tambien</div>
+          <div class="highlight-chip">Tu paciencia cuando estoy de mal genio o cansado</div>
+          <div class="highlight-chip">La confianza que hemos ido construyendo día a día</div>
+          <div class="highlight-chip">Lo orgulloso que me siento de presumirte como mi novia</div>
+          <div class="highlight-chip">Que contigo siempre quiero ser una mejor versión de mí</div>
+          <div class="highlight-chip">Cómo te emociona cualquier detalle sencillo que te doy</div>
+          <div class="highlight-chip">Tus celitos tiernos cuando intentas disimularlos</div>
+          <div class="highlight-chip">La forma en que me agarras la mano cuando caminamos juntos</div>
+        </div>
+      </div>
+
+      <!-- Botón final hacia el calendario -->
+      <div class="final-cta-wrap reveal-on-scroll">
+        <button type="button" id="open-calendar-btn" class="primary-cta">
+          Entra a tu calendario de adviento mi reina hermosa
+        </button>
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         ETAPA 4: CALENDARIO DE ADVIENTO (INTACTO)
+         ===================================== -->
+    <div id="calendar-view" class="is-hidden">
+      <header class="hero">
+        <span class="badge">❤️‍🩹 Diciembre Hello Kitty • 2026</span>
+        <h1>24 Días Para Ti</h1>
+        <p class="subtitle">Cada día guarda un pequeño recuerdo, una sorpresa o un detalle hecho con cariño para ti.</p>
+
+        <!-- Barra de progreso -->
+        <div class="progress-wrapper">
+          <div class="progress-info">
+            <span>Progreso navideño</span>
+            <span id="progress-text">0 / 24 abiertos</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Cuadrícula del calendario (se llenará con JS) -->
+      <main>
+        <section class="calendar-grid" id="calendar-grid" aria-label="Casillas del calendario de adviento">
+          <!-- Aquí JavaScript insertará las 24 tarjetas -->
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Hecho con mucho ❤️‍🩹 y un toque ❤️‍🩹 especialmente para ti</p>
+        <button type="button" id="reset-progress" class="reset-btn">Reiniciar casillas abiertas</button>
+      </footer>
+    </div>
+
+  </div>
+
+  <!-- Modal para mostrar la sorpresa del día -->
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar sorpresa">&times;</button>
+
+      <div class="modal-header">
+        <span class="modal-day" id="modal-day">Día 1</span>
+        <h2 id="modal-title">Título de la sorpresa</h2>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <!-- Contenido dinámico: imagen, texto, cupón o canción -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Notificación flotante para días bloqueados -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
