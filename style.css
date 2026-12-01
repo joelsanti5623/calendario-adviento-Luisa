@@ -978,3 +978,8 @@ body {
   border-radius: 24px;
   box-shadow: 0 10px 25px rgba(255, 46, 99, 0.35);
 }
+
+.footer .primary-cta {
+  display: block;
+  margin: 1.25rem auto 0;
+}

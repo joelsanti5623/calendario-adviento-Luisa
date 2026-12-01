@@ -430,3 +430,13 @@ albumButtons.forEach((btn) => {
     modalOverlay.setAttribute("aria-hidden", "false");
   });
 });
+
+const backToStartBtn = document.getElementById("back-to-start");
+
+if (backToStartBtn) {
+  backToStartBtn.addEventListener("click", () => {
+    calendarView.classList.add("is-hidden");
+    storyStage.classList.remove("is-hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
