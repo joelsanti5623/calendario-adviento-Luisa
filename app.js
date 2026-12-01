@@ -284,7 +284,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0.05 }
   );
 
   items.forEach((el) => observer.observe(el));
